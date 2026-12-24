@@ -86,7 +86,8 @@ jobs:
 
   e2e:
     if: ${{ inputs.run-e2e }}
-    runs-on: ubuntu-latest
+    # Older Playwright versions have no browsers for Ubuntu 26.04, which ubuntu-latest now is.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
